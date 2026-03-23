@@ -291,6 +291,52 @@
     /* ── FADE IN ── */
     .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── CITED QUOTE ── */
+    .cited {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+      border-bottom: 2px dashed var(--gold-light);
+      cursor: help;
+      position: relative;
+      display: inline;
+    }
+    .cited::after {
+      content: attr(data-source);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brown-dark);
+      color: #f5deb3;
+      font-size: 0.75rem;
+      font-style: normal;
+      font-weight: 400;
+      white-space: nowrap;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      transform: translateX(-50%) translateY(4px);
+      z-index: 100;
+    }
+    .cited::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--brown-dark);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    .cited:hover::after, .cited:hover::before { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -332,13 +378,13 @@
         <h2 class="section-heading">Introduction</h2>
         <div class="section-divider"></div>
         <p style="color:#444; margin-bottom:1rem;">
-          The group I am focusing on is the people I interact with through my role as a <strong>Student Ambassador</strong> at my college —
-          giving campus tours, speaking with prospective students and families, and participating in new student orientations.
+          The group I am focusing on is the one people with whom I interact with because of my role as a <strong>Student Ambassador</strong> at my college —
+          where i came across speaking with students and families and giving campus tours, and participating in new student orientations as well.
         </p>
         <p style="color:#444; margin-bottom:1rem;">
           As an international student who arrived in Canada with little knowledge of Indigenous peoples, this course has changed
-          how I see my role. The college is not just where I study — it is a space on Indigenous land with responsibilities
-          toward Indigenous communities.
+          how I see my role and provided with more benefits. The college is not just where I study but also a space on Indigenous land with responsibilities
+          toward Indigenous communities. 
         </p>
         <p style="color:#444;">
           This project outlines how I will decolonize and Indigenize my work as a Student Ambassador, moving from
@@ -349,7 +395,7 @@
     </div>
 
     <div class="quote-block fade-in" style="margin-top:3rem;">
-      <p>"Education got us into this problem, so it's education that will get us out of it."</p>
+      <p><span class="cited" data-source="Source: Module 10 — Senator Murray Sinclair" style="color:#fff; border-bottom-color:var(--gold-light);">"Education got us into this problem, so it's education that will get us out of it."</span></p>
       <cite>— Senator Murray Sinclair</cite>
     </div>
   </div>
@@ -374,11 +420,11 @@
         <h3>Decolonization Action</h3>
         <p>
           Critically examine and transform how campus tours are conducted. Land acknowledgments must not become a
-          <em>"patronizing box-checking exercise"</em> (Module 9).
+          <span class="cited" data-source="Source: Module 9 — Land Acknowledgment">"patronizing box-checking exercise."</span>
         </p>
         <ul>
-          <li>Research the specific nation(s) whose land the college sits on</li>
-          <li>Understand treaty history and impacts of colonization</li>
+          <li>Research the specific nation(s) whose land the college sits on — using <a href="https://native-land.ca" target="_blank" rel="noopener" style="color:var(--gold);">native-land.ca</a></li>
+          <li>understanding the treaty history and its impacts of colonization</li>
           <li>Explain to newcomers why land acknowledgment matters</li>
         </ul>
       </div>
@@ -386,13 +432,13 @@
         <div class="card-icon">🌿</div>
         <h3>Indigenization Action</h3>
         <p>
-          Actively bring Indigenous voices into the experience rather than speaking <em>about</em> Indigenous peoples.
-          Applying the principle: <em>"Nothing about us, without us"</em> (Module 11).
+          I will actively bring Indigenous voices into the experience rather than speaking <em>about</em> Indigenous peoples.
+          Applying the principle: <span class="cited" data-source="Source: Module 11 — Nothing About Us Without Us">"Nothing about us, without us."  (as studied)</span>
         </p>
         <ul>
-          <li>Advocate for inviting Elders or Knowledge Keepers to orientations</li>
+          <li> Inviting Elders or Knowledge Keepers to orientations so everyone know more about Indegerious  </li>
           <li>Build relationships with Indigenous students and alumni</li>
-          <li>Ask what would make campus more welcoming</li>
+          <li>Ask how we can make campus more welcoming and what stories should be share during tours.</li>
         </ul>
       </div>
     </div>
@@ -405,8 +451,8 @@
       </p>
       <p>
         The Indigenization action shifts leadership toward Indigenous ways of knowing by centering Indigenous voices
-        as the authority, rather than relying solely on institutional materials. As Module 9 explained,
-        <em>"Elders are full fledged knowledge holders."</em>
+        as the authority, rather than relying solely on institutional materials, as
+        <span class="cited" data-source="Source: Module 9 — Role of Elders">"Elders are full fledged knowledge holders."</span>
       </p>
     </div>
   </div>
@@ -429,17 +475,17 @@
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <h4>Campus Tours — Redesigned Acknowledgment</h4>
-            <p>A meaningful 2–3 minute segment identifying the traditional territory, sharing its history, and inviting questions. A reference card guides delivery until it feels natural.</p>
+            <p>A meaningful 2–3 minute segment identifying the traditional territory, sharing its history, and inviting questions. A reference card  or guides delivery until which feels natural.</p>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <h4>Orientation — Elder Opening</h4>
-            <p>Formal proposal to supervisor for an Elder to open the event. Creates space for Indigenous leadership from the very first moment.</p>
+            <p>Formal proposal to supervisor for an Elder to open the event. Creating,  space for Indigenous leadership from the very first movement.</p>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <h4>Welcome Conversation for Newcomers</h4>
-            <p>Small group conversations for incoming international students, framing Indigenous responsibility as a shared commitment on this land.</p>
+            <p>Small group conversations for incoming international students, framing Indigenous responsibility as a shared commitment on this land and even sharing my thoughts and what i have learned so far with others.</p>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
@@ -468,28 +514,28 @@
         <tbody>
           <tr>
             <td><span class="sense-icon">👁️</span> Sight</td>
-            <td>Map of traditional territory; Indigenous artwork on campus</td>
-            <td>Indigenous cultures are "place based" — the Land is key (Module 9)</td>
+            <td>Map of traditional territory and Indigenous artwork on campus</td>
+            <td>Indigenous cultures are "place based" — the Land is key factor</td>
           </tr>
           <tr>
             <td><span class="sense-icon">👂</span> Sound</td>
-            <td>Elder's voice; meaningful land acknowledgment spoken aloud</td>
-            <td>Oral tradition is a central Indigenous way of knowing (Module 11)</td>
+            <td>Elder's voice bringing meaningful land acknowledgment which are spoken aloud</td>
+            <td>Oral tradition is a central Indigenous way of knowing. </td>
           </tr>
           <tr>
             <td><span class="sense-icon">✋</span> Touch</td>
-            <td>Printed resource card with Indigenous campus supports</td>
-            <td>Tangible resources are part of Indigenization (Module 9)</td>
+            <td>Printed card with Indigenous campus supports for all.</td>
+            <td>Tangible resources are part of Indigenization</td>
           </tr>
           <tr>
             <td><span class="sense-icon">👃</span> Smell</td>
-            <td>Traditional medicines if present at Indigenous events</td>
+            <td>Traditional medicines if present at Indigenous events which gives an extra benefits</td>
             <td>Holistic engagement with land and nature</td>
           </tr>
           <tr>
             <td><span class="sense-icon">🎬</span> Multimedia</td>
             <td>Curated videos from the college's Indigenous resources</td>
-            <td>Real representations from real Indigenous people (Module 9)</td>
+            <td>Real representations from real Indigenous people</td>
           </tr>
         </tbody>
       </table>
@@ -510,7 +556,7 @@
       <div class="card">
         <div class="card-icon">💡</div>
         <h3>Increased Awareness</h3>
-        <p>International and newcomer students leave with curiosity and responsibility, not indifference. Module 9: <em>"getting to know Indigenous Peoples will help break down negative stereotypes."</em></p>
+        <p>International and newcomer students leave with curiosity and responsibility, not indifference between domestic and international Students. <span class="cited" data-source="Source: Module 9 — Breaking Stereotypes">"Getting to know Indigenous Peoples will help break down negative stereotypes."</span></p>
       </div>
       <div class="card">
         <div class="card-icon">🔄</div>
@@ -525,7 +571,7 @@
       <div class="card">
         <div class="card-icon">📋</div>
         <h3>TRC Alignment</h3>
-        <p>Desired outcomes align with Call to Action #63: <em>"Building student capacity for intercultural understanding, empathy, and mutual respect."</em></p>
+        <p>Desired outcomes align with Call to Action #63: <span class="cited" data-source="Source: TRC Calls to Action, #63">"Building student capacity for intercultural understanding, empathy, and mutual respect."</span></p>
       </div>
     </div>
 
@@ -555,7 +601,7 @@
       </button>
       <div class="accordion-body">
         <p>For orientation groups, participants write one sentence anonymously:</p>
-        <p style="font-style:italic; color:#7a4f2d;">"One thing I learned or thought about today regarding Indigenous peoples and this land is ____."</p>
+        <p style="font-style:italic; color:#7a4f2d;">"One thing I learned about  Indigenous peoples and this land is  ____."</p>
         <p>Responses are sorted into: <em>curiosity, new learning, confusion, indifference</em>. Curiosity and new learning = success. Confusion or disengagement = revise approach.</p>
       </div>
     </div>
@@ -584,17 +630,17 @@
     <div class="split fade-in">
       <div>
         <p style="color:#444; margin-bottom:1rem;">
-          This project represents a small step in what Professor Marie Battiste calls <em>reconstruction</em> —
-          transforming education to <em>"engage heterogeneity and diversity as the norm."</em>
+          This project shows a small step in what Professor Marie Battiste  talked about and calls <em>reconstruction</em> —
+          transforming education to <span class="cited" data-source="Source: Battiste, 2013 — Decolonizing Education">"engage heterogeneity and diversity as the norm."</span>
         </p>
         <p style="color:#444; margin-bottom:1rem;">
-          By deconstructing the campus tour — exposing its hidden colonial assumptions — and by reconstructing
-          the Ambassador experience to center Indigenous voices, I am contributing to cognitive justice:
-          making space for Indigenous knowledges alongside Western ones.
+          By deconstructing the campus tour, exposing its hidden colonial assumptions and by reconstructing
+          the Ambassador experience to centrally also include Indigenous voices, I am contributing to cognitive justice:
+          making space for Indigenous knowledges alongside of Western ones.
         </p>
         <p style="color:#444;">
           As an international student who came to Canada knowing little about Indigenous peoples, I now understand
-          my role carries responsibility. I hope students who come after me leave with a deeper sense of their
+          my role carries responsibility that lies within this role. I hope students who come after me leave with a deeper sense of their
           own responsibility to this land.
         </p>
       </div>
